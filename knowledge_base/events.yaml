@@ -1,0 +1,76 @@
+# Structured change log, taken from the business documents in this folder.
+# Each event names its scope so the evidence pack can join it to an incident by scope and timing.
+# channel: web | app | all ; type is one of the playbook driver classes.
+events:
+  - id: EV-TRAVELCO-DE-TARIFF
+    date: "2026-10-21"
+    partner: TravelCo
+    market: DE
+    channel: all
+    type: pricing
+    summary: Trip Cancellation DE tariff increase of about 18%; price is shown upfront on the offer banner
+    doc: Pricing and Product Change Log
+  - id: EV-RIDENOW-ES-PLUS
+    date: "2026-10-20"
+    partner: RideNow
+    market: ES
+    channel: app
+    type: default_selection
+    summary: Rider Accident Plus tier (about EUR 26 vs EUR 18 Standard) launched and pre-selected in the offer
+    doc: Pricing and Product Change Log
+  - id: EV-SHOPNEST-DE-W2210
+    date: "2026-10-22"
+    partner: ShopNest
+    market: DE
+    channel: web
+    type: placement
+    summary: Web release W-2210 lazy-loads the offer widget below the fold (DE web only)
+    doc: Partner Configuration - ShopNest
+  - id: EV-SHOPNEST-NL-APP54
+    date: "2026-10-24"
+    partner: ShopNest
+    market: NL
+    channel: app
+    type: checkout_ux
+    summary: App release 5.4 moved insurance consent to a separate screen after payment details (NL app only)
+    doc: Partner Configuration - ShopNest
+  - id: EV-PAYFLEX-UK-APP82
+    date: "2026-10-23"
+    partner: PayFlex
+    market: UK
+    channel: app
+    type: placement
+    summary: App release 8.2 replaced a link with an opt-in toggle on the instalment plan screen (app only)
+    doc: Partner Configuration - PayFlex
+  - id: EV-STAGETIX-UK-QUEUE
+    date: "2026-10-24"
+    partner: StageTix
+    market: UK
+    channel: all
+    type: placement
+    summary: Stadium-tour on-sale in queue mode; offer shown collapsed as a one-line link; about 2x traffic
+    doc: Partner Configuration - StageTix
+  - id: EV-TRAVELCO-FR-CAMPAIGN
+    date: "2026-10-15"
+    partner: TravelCo
+    market: FR
+    channel: all
+    type: traffic_volume
+    summary: Autumn travel campaign in FR (2026-10-15 to 2026-11-15)
+    doc: Partner Configuration - TravelCo
+  - id: EV-RIDENOW-PT-PILOT
+    date: "2026-10-14"
+    partner: RideNow
+    market: PT
+    channel: app
+    type: traffic_volume
+    summary: Soft-launch pilot with about 60 offers per day
+    doc: Market Pilots and Data Feeds
+  - id: EV-SHOPNEST-BE-FEED
+    date: "2026-10-29"
+    partner: ShopNest
+    market: BE
+    channel: web
+    type: data_feed
+    summary: Daily sales file paused because of a data platform migration
+    doc: Market Pilots and Data Feeds

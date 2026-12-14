@@ -1,0 +1,210 @@
+{
+ "with_pack": {
+  "rows": [
+   {
+    "id": "INC-20261102-SHOPNEST-DE-WEB-offers",
+    "status": "FAIL",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": false,
+    "confidence": "High",
+    "failed": [
+     "numbers_grounded"
+    ],
+    "turns": 4,
+    "tools": 2
+   },
+   {
+    "id": "INC-20261102-TRAVELCO-DE-ALL-attachment_rate",
+    "status": "FAIL",
+    "driver_expected": "pricing",
+    "driver_got": "pricing",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": false,
+    "confidence": "High",
+    "failed": [
+     "numbers_grounded"
+    ],
+    "turns": 4,
+    "tools": 2
+   },
+   {
+    "id": "INC-20261102-STAGETIX-UK-ALL-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": true,
+    "confidence": "Medium",
+    "failed": [],
+    "turns": 4,
+    "tools": 2
+   },
+   {
+    "id": "INC-20261102-SHOPNEST-NL-APP-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "checkout_ux",
+    "driver_got": "checkout_ux",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 4,
+    "tools": 2
+   },
+   {
+    "id": "INC-20261102-PAYFLEX-UK-APP-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 4,
+    "tools": 2
+   },
+   {
+    "id": "INC-20261102-RIDENOW-ES-APP-avg_premium",
+    "status": "PASS",
+    "driver_expected": "default_selection",
+    "driver_got": "default_selection",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": true,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 6,
+    "tools": 3
+   }
+  ],
+  "usage": {
+   "backend": "claude-code",
+   "model": "sonnet",
+   "calls": 10,
+   "turns": 34,
+   "input_tokens": 34,
+   "output_tokens": 16142,
+   "cache_read_input_tokens": 99216,
+   "cache_creation_input_tokens": 47583,
+   "api_equivalent_usd": 0.3618,
+   "approx_cost_usd": 0.3618
+  }
+ },
+ "no_pack": {
+  "rows": [
+   {
+    "id": "INC-20261102-SHOPNEST-DE-WEB-offers",
+    "status": "FAIL",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": false,
+    "confidence": "High",
+    "failed": [
+     "numbers_grounded"
+    ],
+    "turns": 6,
+    "tools": 4
+   },
+   {
+    "id": "INC-20261102-TRAVELCO-DE-ALL-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "pricing",
+    "driver_got": "pricing",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 6,
+    "tools": 4
+   },
+   {
+    "id": "INC-20261102-STAGETIX-UK-ALL-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": true,
+    "confidence": "Medium",
+    "failed": [],
+    "turns": 6,
+    "tools": 4
+   },
+   {
+    "id": "INC-20261102-SHOPNEST-NL-APP-attachment_rate",
+    "status": "PASS",
+    "driver_expected": "checkout_ux",
+    "driver_got": "checkout_ux",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 6,
+    "tools": 4
+   },
+   {
+    "id": "INC-20261102-PAYFLEX-UK-APP-attachment_rate",
+    "status": "FAIL",
+    "driver_expected": "placement",
+    "driver_got": "placement",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [
+     "reviewer: The last limitation says the incident record's quote_rate (23.0) is 'for a wider scope' than the app-only figure (25.59). Nothing in the incident record, evidence pack or tool results says this. The incident is app-scoped, and the related_changes gws (1553.99 vs 1208.16) and purchases (164.57 vs 129.07) also differ from the funnel figures. The scope explanation is invented. It should say the figures differ for an unknown reason, for example a different calculation method, and that the direction is the same.; The core finding holds up. Timing, scope (app only, web -2.4%) and funnel stage (quote rate +40%, conversion +1%) match release 8.2. The High confidence and the 'supported' status are consistent with the definitions. The only peer that moved is StageTix, and it moved the other way (-33.76%), so it is not contrary evidence. The fix is limited to correcting the unsupported limitation."
+    ],
+    "turns": 5,
+    "tools": 3
+   },
+   {
+    "id": "INC-20261102-RIDENOW-ES-APP-avg_premium",
+    "status": "PASS",
+    "driver_expected": "default_selection",
+    "driver_got": "default_selection",
+    "driver_ok": true,
+    "mentions_ok": true,
+    "event_cited": false,
+    "numbers_grounded": true,
+    "confidence": "High",
+    "failed": [],
+    "turns": 6,
+    "tools": 4
+   }
+  ],
+  "usage": {
+   "backend": "claude-code",
+   "model": "sonnet",
+   "calls": 11,
+   "turns": 45,
+   "input_tokens": 34,
+   "output_tokens": 15771,
+   "cache_read_input_tokens": 73996,
+   "cache_creation_input_tokens": 58426,
+   "api_equivalent_usd": 0.3989,
+   "approx_cost_usd": 0.3989
+  }
+ }
+}

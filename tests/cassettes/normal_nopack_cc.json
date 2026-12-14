@@ -1,0 +1,782 @@
+{
+ "calls": [
+  {
+   "label": "pass1:a1:investigate:INC-20261102-RIDENOW-ES-APP-avg_premium",
+   "structured_output": {
+    "incident_id": "INC-20261102-RIDENOW-ES-APP-avg_premium",
+    "title": "RideNow Spain app Rider Accident average premium up since 20 October",
+    "summary": "Average premium for Rider Accident in the RideNow Spain app rose from 18.02 EUR to 23.86 EUR (+32.37%) in the window starting 2026-10-20. Gross written sales rose 29.75%, while attachment rate and purchases changed only slightly. The Italy market did not move.",
+    "metric": "avg_premium",
+    "partner": "RideNow",
+    "market": "ES",
+    "channel": "app",
+    "current_value": 23.86,
+    "baseline_value": 18.02,
+    "percentage_change": 32.37,
+    "change_start_date": "2026-10-20",
+    "driver_class": "default_selection",
+    "likely_reason": "The jump coincides with the 2026-10-20 launch of the pricier Rider Accident Plus tier, which is pre-selected in ES, and is consistent with customers buying Plus by default rather than a Standard price change.",
+    "hypotheses": [
+     {
+      "statement": "Pre-selected Plus tier (about EUR 26 vs EUR 18 Standard) raised the mix of higher-priced purchases",
+      "status": "supported",
+      "evidence": "Change log and partner configuration show launch on 2026-10-20 with Plus pre-selected; average premium moved from 18.02 to 23.86 from that date, and the previous window (18.04) matches baseline."
+     },
+     {
+      "statement": "A price increase on the Standard tier",
+      "status": "refuted",
+      "evidence": "Change log states the Standard price is unchanged at about EUR 18."
+     },
+     {
+      "statement": "Traffic volume change",
+      "status": "refuted",
+      "evidence": "Offers moved only 0.77% (638.79 vs 633.93 per day), so volume does not explain the premium change."
+     },
+     {
+      "statement": "Italy peer shows a market-wide RideNow effect",
+      "status": "refuted",
+      "evidence": "IT average premium 16.92 vs 17.03 (-0.64%), no movement; IT has no Plus tier until Q1 2027."
+     }
+    ],
+    "evidence": [
+     "[Data] funnel_compare (RideNow ES app): avg_premium 23.86 vs baseline 18.02 (+32.37%); previous window 18.04, so the step starts at 2026-10-20.",
+     "[Data] funnel_compare: attachment_rate 14.96 vs 15.38 (-2.72%), conversion_rate 49.8 vs 50.45 (-1.3%), offers +0.77%; gws 2280.14 vs 1757.37 (+29.75%), so the change sits in price per policy, not volume.",
+     "[Data] breakdown by market (RideNow): IT avg_premium 16.92 vs 17.03 (-0.64%), unchanged.",
+     "[Context] Pricing and Product Change Log v4.2: 2026-10-20 RideNow ES Rider Accident Plus launch at about EUR 26 vs EUR 18 Standard, Plus pre-selected, Standard price unchanged.",
+     "[Context] Partner Configuration - RideNow v1.7: Plus tier pre-selected in ES, customer can switch; IT launch planned Q1 2027.",
+     "[Context] Market Differences v1.6: ES customers accept pre-selected options more often than northern markets."
+    ],
+    "limitations": [
+     "Tier-level sales (Standard vs Plus) are in a separate weekly file not in the daily feed, so the Plus share cannot be confirmed directly.",
+     "No A/B test or holdout, so the effect of pre-selection versus the tier's availability cannot be separated.",
+     "RideNow has no web channel, so there is no in-market channel peer; the IT comparison is the only peer, and PT was excluded as unreliable."
+    ],
+    "source_references": [
+     "Pricing and Product Change Log v4.2",
+     "Partner Configuration - RideNow v1.7",
+     "Market Differences v1.6"
+    ],
+    "confidence": "High"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 6,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2085,
+    "cache_read_input_tokens": 11242,
+    "cache_creation_input_tokens": 4428
+   },
+   "api_equivalent_usd": 0.0396942,
+   "trace": [
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "avg_premium",
+      "by": "channel",
+      "partner": "RideNow",
+      "market": "ES"
+     },
+     "output": "{\"ok\": true, \"metric\": \"avg_premium\", \"by\": \"channel\", \"partner\": \"RideNow\", \"market\": \"ES\", \"groups\": [{\"group\": \"app\", \"current\": 23.86, \"baseline\": 18.02, \"pct_change\": 32.37, \"share_of_change_pct\": null}]}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "avg_premium",
+      "by": "market",
+      "partner": "RideNow",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"avg_premium\", \"by\": \"market\", \"partner\": \"RideNow\", \"market\": \"any\", \"groups\": [{\"group\": \"ES\", \"current\": 23.86, \"baseline\": 18.02, \"pct_change\": 32.37, \"share_of_change_pct\": null}, {\"group\": \"IT\", \"current\": 16.92, \"baseline\": 17.03, \"pct_change\": -0.64, \"share_of_change_pct\": null}, {\"group\": \"PT\", \"current\": 17.01, \"baseline\": 16.7, \"pct_change\": 1.89, \"share_of_change_pct\": null, \"warning\": \"segment rejected by reliability gates (stale or incomplete data): do not use as evidence\"}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "RideNow Spain app Rider Accident price change premium"
+     },
+     "output": "{\"ok\": true, \"query\": \"RideNow Spain app Rider Accident price change premium\", \"results\": [{\"doc_name\": \"Partner Configuration - RideNow\", \"version\": \"1.7\", \"topic\": \"partner_configuration\", \"partner\": \"RideNow\", \"market\": \"ES,IT\", \"text\": \"RideNow sells Rider Accident insurance per rental pass inside its app in Spain (ES) and Italy (IT). There is no web channel.\\nFrom 2026-10-20 RideNow ES offers a new Rider Accident Plus tier (higher medical limits and theft cover) next to the Standard tier. In ES the Plus tier is pre-selected in the offer, the customer can switch to Standard.\\nThe Plus tier launch in IT is planned for Q1 2027. IT continues to offer only the Standard tier.\\nRideNow reports tier-level sales (Standard vs Plus) in a separate weekly file, which is not yet part of the daily partner sales feed.\"}, {\"doc_name\": \"Pricing and Product Change Log\", \"version\": \"4.2\", \"topic\": \"pricing\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"2026-10-21 | TravelCo | DE | Trip Cancellation | Tariff increase of about 18 percent on all DE trip cancellation prices, driven by higher reinsurance costs. FR prices unchanged. Approved by Pricing Committee; no A/B test or holdout group was used.\\n2026-10-20 | RideNow | ES | Rider Accident | Launch of Rider Accident Plus tier at about EUR 26 per pass versus EUR 18 for Standard. Plus is pre-selected. Standard tier price unchanged.\\n2026-06-02 | ShopNest | DE,NL | Gadget Protection | Price alignment, average change below 2 percent.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"is offered inside the checkout of partner businesses rather than sold directly.\\nProducts: Trip Cancellation (sold through TravelCo, a travel booking platform, in Germany DE and France FR), Gadget Protection (sold through ShopNest, an electronics e-commerce marketplace, in Germany DE and Netherlands NL), Rider Accident (sold through RideNow, an e-scooter and e-bike rental app, in Spain ES and Italy IT), Purchase Protection (sold through PayFlex, a buy-now-pay-later app, in the United Kingdom UK) and Ticket Protection (sold through StageTix, a live-event ticketing platform, in the United Kingdom UK).\"}, {\"doc_name\": \"Market Differences\", \"version\": \"1.6\", \"topic\": \"markets\", \"partner\": \"all\", \"market\": \"DE,FR,NL,ES,IT,UK\", \"text\": \"Germany (DE): customers are comparatively price sensitive for travel insurance; historical tests showed a price elasticity of attachment between -1.5 and -2.5 for Trip Cancellation.\\nFrance (FR): lower average premium than DE; travel insurance is often bundled with credit cards, which caps attachment.\\nNetherlands (NL): regulation requires an explicit, unticked opt-in for add-on insurance; extra steps in checkout historically reduce conversion noticeably.\\nSpain (ES) and Italy (IT): mobility insurance is bought per rental; customers accept pre-selected options more often than in northern markets.\"}, {\"doc_name\": \"Pricing and Product Change Log\", \"version\": \"4.2\", \"topic\": \"pricing\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"| DE,NL | Gadget Protection | Price alignment, average change below 2 percent.\\nPolicy: any price change above 10 percent should be monitored for 4 weeks for attachment, quote rate and complaints, and reviewed by the Pricing Committee if attachment falls by more than 15 percent.\"}]}",
+     "is_error": false
+    },
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "RideNow",
+      "market": "ES",
+      "channel": "app"
+     },
+     "output": "{\"ok\": true, \"partner\": \"RideNow\", \"market\": \"ES\", \"channel\": \"app\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 14.96, \"previous\": 15.68, \"baseline\": 15.38, \"pct_vs_baseline\": -2.72, \"pct_vs_previous\": -4.56}, \"quote_rate\": {\"current\": 30.05, \"previous\": 30.68, \"baseline\": 30.48, \"pct_vs_baseline\": -1.44, \"pct_vs_previous\": -2.07}, \"conversion_rate\": {\"current\": 49.8, \"previous\": 51.1, \"baseline\": 50.45, \"pct_vs_baseline\": -1.3, \"pct_vs_previous\": -2.55}, \"avg_premium\": {\"current\": 23.86, \"previous\": 18.04, \"baseline\": 18.02, \"pct_vs_baseline\": 32.37, \"pct_vs_previous\": 32.28}, \"offers\": {\"current\": 638.79, \"previous\": 636.07, \"baseline\": 633.93, \"pct_vs_baseline\": 0.77, \"pct_vs_previous\": 0.43}, \"purchases\": {\"current\": 95.57, \"previous\": 99.71, \"baseline\": 97.5, \"pct_vs_baseline\": -1.98, \"pct_vs_previous\": -4.15}, \"gws\": {\"current\": 2280.14, \"previous\": 1798.41, \"baseline\": 1757.37, \"pct_vs_baseline\": 29.75, \"pct_vs_previous\": 26.79}}}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-RIDENOW-ES-APP-avg_premium",
+   "structured_output": {
+    "verdict": "PASS",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": true,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": []
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 520,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 5916
+   },
+   "api_equivalent_usd": 0.0289857,
+   "trace": []
+  },
+  {
+   "label": "pass1:a1:investigate:INC-20261102-SHOPNEST-DE-WEB-offers",
+   "structured_output": {
+    "incident_id": "INC-20261102-SHOPNEST-DE-WEB-offers",
+    "title": "ShopNest DE web insurance offers dropped sharply since 22 October",
+    "summary": "Daily insurance offers on ShopNest DE web fell from 1206.04 to 765.21 per day (-36.55%). The step down starts on 2026-10-22 and has been sustained since. Purchases and gross written sales fell with it, while quote rate and conversion rate held steady.",
+    "metric": "offers",
+    "partner": "ShopNest",
+    "market": "DE",
+    "channel": "web",
+    "current_value": 765.21,
+    "baseline_value": 1206.04,
+    "percentage_change": -36.55,
+    "change_start_date": "2026-10-22",
+    "driver_class": "placement",
+    "likely_reason": "The drop in offers coincides with web release W-2210 on 2026-10-22, which may have reduced how often the offer widget is displayed by lazy-loading it until customers scroll down to the delivery options.",
+    "hypotheses": [
+     {
+      "statement": "Web release W-2210 (lazy-loaded offer widget) reduced how many customers are shown the offer.",
+      "status": "supported",
+      "evidence": "Release deployed to DE web on 2026-10-22, the same date offers stepped down (1292 on 10-21 to 709 on 10-22). Quote rate (24.88 vs 24.89 baseline) and conversion rate (44.92 vs 44.15) did not move, which fits fewer offers rendered rather than weaker engagement. NL web, not affected by the release, was flat."
+     },
+     {
+      "statement": "Fewer ShopNest DE web customers reached product pages (traffic decline).",
+      "status": "refuted",
+      "evidence": "The partner reports no change in DE web product page sessions or orders after the release. This is a partner statement, not verified in the data."
+     },
+     {
+      "statement": "App release 5.4 checkout redesign explains the change.",
+      "status": "refuted",
+      "evidence": "Release 5.4 went to NL app on 2026-10-24 and is scheduled for DE app on 2026-11-16. DE web checkout is unchanged, and DE app offers rose 6.3%."
+     },
+     {
+      "statement": "Pricing change reduced offers.",
+      "status": "refuted",
+      "evidence": "Average premium moved only from 79.96 to 78.97, and offers are shown before any price reaction."
+     }
+    ],
+    "evidence": [
+     "[Data] metric_trend: DE web offers fell from 1292 on 2026-10-21 to 709 on 2026-10-22 and stayed around 600-760 per day after. Weekly values went from 1204.71 to 862.14 to 668.29.",
+     "[Data] funnel_compare: quote rate -0.05% and conversion rate +1.73% vs baseline, while offers -36.55% and purchases -35.49%. The drop is in offer volume, not engagement.",
+     "[Data] breakdown by market (ShopNest): NL offers -0.08% (1331.57 vs 1332.68), so the drop is local to DE. BE was excluded as unreliable. The incident record shows DE app +6.3%.",
+     "[Context] Partner Configuration - ShopNest v2.5: web release W-2210 deployed to DE web product pages on 2026-10-22 lazy-loads the lower page so the offer widget renders only after the customer scrolls to delivery options. NL web is not affected."
+    ],
+    "limitations": [
+     "No A/B test, so the link to W-2210 rests on timing and scope match.",
+     "Widget render or scroll-depth data was not available to confirm that fewer customers see the widget.",
+     "ShopNest's statement of no change in sessions or orders was not checked against independent session data.",
+     "BE data failed reliability gates and was not used."
+    ],
+    "source_references": [
+     "Partner Configuration - ShopNest v2.5",
+     "Metric Definitions v2.0"
+    ],
+    "confidence": "High"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 6,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2039,
+    "cache_read_input_tokens": 11314,
+    "cache_creation_input_tokens": 4926
+   },
+   "api_equivalent_usd": 0.0412334,
+   "trace": [
+    {
+     "tool": "metric_trend",
+     "input": {
+      "partner": "ShopNest",
+      "market": "DE",
+      "metric": "offers",
+      "channel": "web"
+     },
+     "output": "{\"ok\": true, \"partner\": \"ShopNest\", \"market\": \"DE\", \"channel\": \"web\", \"metric\": \"offers\", \"current_value\": 765.21, \"baseline_value\": 1206.04, \"pct_change\": -36.55, \"estimated_change_start\": \"2026-10-22\", \"weekly\": [{\"week\": \"2026-09-08..2026-09-14\", \"value\": 1165.14}, {\"week\": \"2026-09-15..2026-09-21\", \"value\": 1228.14}, {\"week\": \"2026-09-22..2026-09-28\", \"value\": 1172.29}, {\"week\": \"2026-09-29..2026-10-05\", \"value\": 1202.29}, {\"week\": \"2026-10-06..2026-10-12\", \"value\": 1244.86}, {\"week\": \"2026-10-13..2026-10-19\", \"value\": 1204.71}, {\"week\": \"2026-10-20..2026-10-26\", \"value\": 862.14}, {\"week\": \"2026-10-27..2026-11-02\", \"value\": 668.29}], \"last_14_days\": [{\"date\": \"2026-10-20\", \"value\": 1315.0}, {\"date\": \"2026-10-21\", \"value\": 1292.0}, {\"date\": \"2026-10-22\", \"value\": 709.0}, {\"date\": \"2026-10-23\", \"value\": 757.0}, {\"date\": \"2026-10-24\", \"value\": 602.0}, {\"date\": \"2026-10-25\", \"value\": 686.0}, {\"date\": \"2026-10-26\", \"value\": 674.0}, {\"date\": \"2026-10-27\", \"value\": 705.0}, {\"date\": \"2026-10-28\", \"value\": 654.0}, {\"date\": \"2026-10-29\", \"value\": 669.0}, {\"date\": \"2026-10-30\", \"value\": 656.0}, {\"date\": \"2026-10-31\", \"value\": 708.0}, {\"date\": \"2026-11-01\", \"value\": 602.0}, {\"date\": \"2026-11-02\", \"value\": 684.0}]}",
+     "is_error": false
+    },
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "ShopNest",
+      "market": "DE",
+      "channel": "web"
+     },
+     "output": "{\"ok\": true, \"partner\": \"ShopNest\", \"market\": \"DE\", \"channel\": \"web\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 11.17, \"previous\": 11.04, \"baseline\": 10.99, \"pct_vs_baseline\": 1.67, \"pct_vs_previous\": 1.21}, \"quote_rate\": {\"current\": 24.88, \"previous\": 24.88, \"baseline\": 24.89, \"pct_vs_baseline\": -0.05, \"pct_vs_previous\": -0.03}, \"conversion_rate\": {\"current\": 44.92, \"previous\": 44.36, \"baseline\": 44.15, \"pct_vs_baseline\": 1.73, \"pct_vs_previous\": 1.24}, \"avg_premium\": {\"current\": 78.97, \"previous\": 79.8, \"baseline\": 79.96, \"pct_vs_baseline\": -1.24, \"pct_vs_previous\": -1.04}, \"offers\": {\"current\": 765.21, \"previous\": 1224.79, \"baseline\": 1206.04, \"pct_vs_baseline\": -36.55, \"pct_vs_previous\": -37.52}, \"purchases\": {\"current\": 85.5, \"previous\": 135.21, \"baseline\": 132.54, \"pct_vs_baseline\": -35.49, \"pct_vs_previous\": -36.77}, \"gws\": {\"current\": 6751.77, \"previous\": 10790.02, \"baseline\": 10597.24, \"pct_vs_baseline\": -36.29, \"pct_vs_previous\": -37.43}}}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "offers",
+      "by": "market",
+      "partner": "ShopNest",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"offers\", \"by\": \"market\", \"partner\": \"ShopNest\", \"market\": \"any\", \"groups\": [{\"group\": \"BE\", \"current\": 347.78, \"baseline\": 353.11, \"pct_change\": -1.51, \"share_of_change_pct\": 1.03, \"warning\": \"segment rejected by reliability gates (stale or incomplete data): do not use as evidence\"}, {\"group\": \"DE\", \"current\": 1630.93, \"baseline\": 2020.07, \"pct_change\": -19.26, \"share_of_change_pct\": 74.87}, {\"group\": \"NL\", \"current\": 1331.57, \"baseline\": 1332.68, \"pct_change\": -0.08, \"share_of_change_pct\": 0.21}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "ShopNest DE web release placement offer change October"
+     },
+     "output": "{\"ok\": true, \"query\": \"ShopNest DE web release placement offer change October\", \"results\": [{\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\\nWeb release W-2210 was deployed to ShopNest DE web product pages on 2026-10-22 (DE only, NL web not affected). It lazy-loads the lower part of the product page, so the insurance offer widget is now rendered only when the customer scrolls down to the delivery options section. ShopNest reports no change in DE web product page sessions or orders after the release.\\nShopNest shares app funnel event logs (screen views and drop-off per step) on request through the Partner Manager, usually within 3 business days.\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"TravelCo sells Trip Cancellation insurance in Germany (DE, web and app) and France (FR, web only).\\nOffer placement: the insurance offer is shown on the passenger details step of the booking flow. Since 2025 the offer banner shows the premium amount upfront, so price changes are directly visible to customers before they open the offer.\\nDE and FR use separate tariff tables. The DE and FR booking flows are technically identical; no TravelCo checkout releases were deployed in October or November 2026.\"}, {\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"ShopNest sells Gadget Protection (2-year accidental damage and theft cover) for electronics in Germany (DE) and the Netherlands (NL), on web and in the mobile app.\\nApp release 5.4 was rolled out to NL app users on 2026-10-24. It redesigned the checkout: the insurance consent step was moved from the basket page to a separate confirmation screen shown after payment details are entered, and the customer must tick an explicit consent checkbox there.\\nRelease 5.4 is scheduled for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\"}, {\"doc_name\": \"Metric Definitions\", \"version\": \"2.0\", \"topic\": \"metrics\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"engaged customers complete the purchase and is sensitive to checkout friction.\\nQuote rate = quotes / offers. It measures offer engagement and is sensitive to offer placement, messaging and visible price.\\nAverage premium = GWS / purchases. It is driven by price changes and by product or tier mix.\\nStandard analysis windows: current period = last 14 days; baseline = the 28 days before the current period; previous period = the 14 days before the current period.\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"tical; no TravelCo checkout releases were deployed in October or November 2026.\\nMarketing: TravelCo runs an autumn travel campaign in FR from 2026-10-15 to 2026-11-15. No campaign is running in DE.\\nSeasonality: autumn school holidays in several German states ran from 2026-10-12 to 2026-10-25, which normally raises booking volumes but historically has had little effect on attachment.\"}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:a1:investigate:INC-20261102-STAGETIX-UK-ALL-attachment_rate",
+   "structured_output": {
+    "incident_id": "INC-20261102-STAGETIX-UK-ALL-attachment_rate",
+    "title": "StageTix UK Ticket Protection attachment rate fell about a third",
+    "summary": "StageTix UK attachment rate fell from 12.46 to 8.25 percent across web and app, starting 2026-10-24. The drop is in quote rate, while offers rose sharply and conversion stayed flat.",
+    "metric": "attachment_rate",
+    "partner": "StageTix",
+    "market": "UK",
+    "channel": "all",
+    "current_value": 8.25,
+    "baseline_value": 12.46,
+    "percentage_change": -33.76,
+    "change_start_date": "2026-10-24",
+    "driver_class": "placement",
+    "likely_reason": "The drop may be linked to StageTix's queue-mode checkout for the stadium-tour on-sale (from 2026-10-24), which shows the protection offer as a collapsed one-line link, so fewer customers open a quote.",
+    "hypotheses": [
+     {
+      "statement": "Queue-mode lite checkout, which collapses the offer, reduced quote rate",
+      "status": "supported",
+      "evidence": "Config doc says queue mode ran on web and app from 2026-10-24 to 2026-11-02 with the offer collapsed; quote rate fell 32.31 to 21.37 while conversion stayed 38.55 to 38.61."
+     },
+     {
+      "statement": "Price change reduced attachment",
+      "status": "refuted",
+      "evidence": "Ticket Protection prices were unchanged in 2026; avg premium 7.80 to 7.79."
+     },
+     {
+      "statement": "Traffic surge from the on-sale brought in lower-intent first-time buyers",
+      "status": "inconclusive",
+      "evidence": "Offers rose 68.29 percent and the doc expected many first-time buyers, which may overlap with the queue-mode effect and cannot be separated here."
+     },
+     {
+      "statement": "A UK-wide market effect",
+      "status": "refuted",
+      "evidence": "PayFlex in UK rose from 7.52 to 9.73 percent while StageTix fell."
+     }
+    ],
+    "evidence": [
+     "[Data] funnel_compare: quote rate fell from 32.31 to 21.37 percent (-33.86%) while conversion rate was 38.55 vs 38.61 percent, so the change sits at the quote stage.",
+     "[Data] funnel_compare: offers rose from 1755.21 to 2953.79 per day (+68.29%) and avg premium was flat (7.80 vs 7.79).",
+     "[Data] breakdown by partner (UK): PayFlex attachment rose from 7.52 to 9.73 percent, so the drop is specific to StageTix.",
+     "[Data] incident record: the change is segment-wide across app and web, with a start date of 2026-10-24.",
+     "[Context] Partner Configuration - StageTix v1.0: queue mode for the stadium-tour on-sale ran on web and app from 2026-10-24 to 2026-11-02, showing the offer as a collapsed one-line link; prices unchanged in 2026."
+    ],
+    "limitations": [
+     "No A/B test separates the queue-mode layout from the effect of the larger, first-time-buyer traffic.",
+     "The current window ends 2026-11-02, the last day of queue mode, so recovery after it ended was not observed.",
+     "The incident's start date of 2026-10-24 sits inside the current window, which also includes earlier days."
+    ],
+    "source_references": [
+     "Partner Configuration - StageTix v1.0"
+    ],
+    "confidence": "Medium"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 6,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1917,
+    "cache_read_input_tokens": 11316,
+    "cache_creation_input_tokens": 4331
+   },
+   "api_equivalent_usd": 0.0376336,
+   "trace": [
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "StageTix",
+      "market": "UK",
+      "channel": "all"
+     },
+     "output": "{\"ok\": true, \"partner\": \"StageTix\", \"market\": \"UK\", \"channel\": \"all\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 8.25, \"previous\": 12.38, \"baseline\": 12.46, \"pct_vs_baseline\": -33.76, \"pct_vs_previous\": -33.36}, \"quote_rate\": {\"current\": 21.37, \"previous\": 32.11, \"baseline\": 32.31, \"pct_vs_baseline\": -33.86, \"pct_vs_previous\": -33.45}, \"conversion_rate\": {\"current\": 38.61, \"previous\": 38.56, \"baseline\": 38.55, \"pct_vs_baseline\": 0.15, \"pct_vs_previous\": 0.14}, \"avg_premium\": {\"current\": 7.79, \"previous\": 7.84, \"baseline\": 7.8, \"pct_vs_baseline\": -0.19, \"pct_vs_previous\": -0.6}, \"offers\": {\"current\": 2953.79, \"previous\": 1742.79, \"baseline\": 1755.21, \"pct_vs_baseline\": 68.29, \"pct_vs_previous\": 69.49}, \"purchases\": {\"current\": 243.71, \"previous\": 215.79, \"baseline\": 218.64, \"pct_vs_baseline\": 11.47, \"pct_vs_previous\": 12.94}, \"gws\": {\"current\": 1898.34, \"previous\": 1690.95, \"baseline\": 1706.23, \"pct_vs_baseline\": 11.26, \"pct_vs_previous\": 12.26}}}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "market",
+      "partner": "StageTix",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"market\", \"partner\": \"StageTix\", \"market\": \"any\", \"groups\": [{\"group\": \"UK\", \"current\": 8.25, \"baseline\": 12.46, \"pct_change\": -33.76, \"share_of_volume_pct\": 100.0, \"rate_effect_points\": -4.21, \"mix_effect_points\": 0.0, \"share_of_change_pct\": 100.0}]}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "partner",
+      "partner": "any",
+      "market": "UK"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"partner\", \"partner\": \"any\", \"market\": \"UK\", \"groups\": [{\"group\": \"PayFlex\", \"current\": 9.73, \"baseline\": 7.52, \"pct_change\": 29.34, \"share_of_volume_pct\": 36.41, \"rate_effect_points\": 0.94, \"mix_effect_points\": -1.05, \"share_of_change_pct\": 8.53}, {\"group\": \"StageTix\", \"current\": 8.25, \"baseline\": 12.46, \"pct_change\": -33.76, \"share_of_volume_pct\": 63.59, \"rate_effect_points\": -2.42, \"mix_effect_points\": 1.26, \"share_of_change_pct\": 91.47}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "StageTix UK change October 2026"
+     },
+     "output": "{\"ok\": true, \"query\": \"StageTix UK change October 2026\", \"results\": [{\"doc_name\": \"Partner Configuration - StageTix\", \"version\": \"1.0\", \"topic\": \"partner_configuration\", \"partner\": \"StageTix\", \"market\": \"UK\", \"text\": \"one-line link instead of the usual expanded panel with price and cover summary.\\nA stadium-tour on-sale ran in queue mode on web and app from 2026-10-24 to 2026-11-02. StageTix expected around twice its normal traffic, with a high share of first-time buyers.\\nTicket Protection prices were unchanged in 2026. Queue mode is configured by StageTix and can be adjusted per event.\"}, {\"doc_name\": \"Partner Configuration - StageTix\", \"version\": \"1.0\", \"topic\": \"partner_configuration\", \"partner\": \"StageTix\", \"market\": \"UK\", \"text\": \"StageTix is a live-event ticketing platform in the United Kingdom (UK) for concerts, sport and theatre. It sells Ticket Protection (refund if the customer cannot attend for a covered reason) on web and app.\\nFor high-demand on-sales StageTix switches to queue mode, a lite checkout built for peak traffic. In queue mode the protection offer is shown collapsed as a one-line link instead of the usual expanded panel with price and cover summary.\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"tical; no TravelCo checkout releases were deployed in October or November 2026.\\nMarketing: TravelCo runs an autumn travel campaign in FR from 2026-10-15 to 2026-11-15. No campaign is running in DE.\\nSeasonality: autumn school holidays in several German states ran from 2026-10-12 to 2026-10-25, which normally raises booking volumes but historically has had little effect on attachment.\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"TravelCo sells Trip Cancellation insurance in Germany (DE, web and app) and France (FR, web only).\\nOffer placement: the insurance offer is shown on the passenger details step of the booking flow. Since 2025 the offer banner shows the premium amount upfront, so price changes are directly visible to customers before they open the offer.\\nDE and FR use separate tariff tables. The DE and FR booking flows are technically identical; no TravelCo checkout releases were deployed in October or November 2026.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"d through StageTix, a live-event ticketing platform, in the United Kingdom UK).\\nRevenue is measured as Gross Written Sales (GWS): the total premium of policies sold. Shieldly pays partners a commission of 20 to 30 percent of GWS, so partner incentives are aligned with attachment.\\nProduct updates and price changes are approved by the Pricing Committee and logged in the Pricing and Product Change Log. Partner integrations are owned by Partner Managers.\"}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-STAGETIX-UK-ALL-attachment_rate",
+   "structured_output": {
+    "verdict": "PASS",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": true,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": []
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 496,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 5990
+   },
+   "api_equivalent_usd": 0.029041699999999997,
+   "trace": []
+  },
+  {
+   "label": "pass1:a1:investigate:INC-20261102-TRAVELCO-DE-ALL-attachment_rate",
+   "structured_output": {
+    "incident_id": "INC-20261102-TRAVELCO-DE-ALL-attachment_rate",
+    "title": "TravelCo Germany Trip Cancellation attachment rate fell about 36%",
+    "summary": "TravelCo's attachment rate in DE (web and app) fell from 13.93% to 8.85% (-36.46%) between the baseline and the latest 14 days. The drop began around 2026-10-21 and is sustained. It comes from fewer customers requesting a quote, while conversion after quoting stayed flat.",
+    "metric": "attachment_rate",
+    "partner": "TravelCo",
+    "market": "DE",
+    "channel": "all",
+    "current_value": 8.85,
+    "baseline_value": 13.93,
+    "percentage_change": -36.46,
+    "change_start_date": "2026-10-21",
+    "driver_class": "pricing",
+    "likely_reason": "The drop coincides with the roughly 18 percent DE Trip Cancellation tariff increase logged for 2026-10-21, which may have reduced quote requests because the premium is shown upfront in the offer banner.",
+    "hypotheses": [
+     {
+      "statement": "The DE tariff increase of about 18% on 2026-10-21 reduced customers' willingness to open a quote.",
+      "status": "supported",
+      "evidence": "Change log v4.2 lists the DE-only increase on 2026-10-21, matching the start date. Quote rate fell from 34.73 to 22.02 while conversion was flat (40.11 to 40.2) and avg premium rose 16.29%. The premium is shown upfront, so the price is visible before the quote. DE elasticity history of -1.5 to -2.5 is consistent with the size of the drop."
+     },
+     {
+      "statement": "A checkout or UX release changed the flow.",
+      "status": "refuted",
+      "evidence": "Partner Configuration v3.1 states that no TravelCo checkout releases were deployed in October or November 2026, and conversion after quote is unchanged."
+     },
+     {
+      "statement": "Seasonal or campaign effects (school holidays, FR campaign) drove the change.",
+      "status": "refuted",
+      "evidence": "Holidays ran 2026-10-12 to 2026-10-25 and historically have little effect on attachment. Offers rose 3.16%, so traffic is not down. The campaign is in FR only, and FR quote rate was roughly flat (33.28 to 33.08)."
+     },
+     {
+      "statement": "A market-wide or partner-wide issue in DE affected all partners.",
+      "status": "refuted",
+      "evidence": "ShopNest DE attachment rate was flat (11.21 to 11.22), and TravelCo FR quote rate barely moved."
+     }
+    ],
+    "evidence": [
+     "[Data] funnel_compare TravelCo DE: quote rate 34.73 to 22.02 (-36.6%), conversion 40.11 to 40.2 (+0.21%), so the fall sits at the quote stage.",
+     "[Data] funnel_compare TravelCo DE: offers 1389.25 to 1433.14 per day (+3.16%), so traffic to the offer did not fall. Average premium rose 16.29% (41.69 to 48.48).",
+     "[Data] breakdown quote_rate by market (TravelCo): DE 34.73 to 22.02 (-36.6%) while FR was 33.28 to 33.08 (-0.62%), so the change is local to DE.",
+     "[Data] breakdown attachment_rate by partner in DE: ShopNest was flat (11.21 to 11.22), so the drop is not market-wide.",
+     "[Context] Pricing and Product Change Log v4.2: 2026-10-21 TravelCo DE Trip Cancellation tariff increase of about 18%; FR unchanged; no A/B test or holdout.",
+     "[Context] Partner Configuration - TravelCo v3.1: the offer banner shows the premium upfront, and no checkout releases were deployed in Oct or Nov 2026."
+    ],
+    "limitations": [
+     "No A/B test or holdout group was used for the price change, so the effect cannot be separated from other DE factors.",
+     "The roughly 18% logged increase differs from the 16.29% rise in observed average premium, possibly due to mix.",
+     "Only the DE web and app combined view was reviewed in detail; the channel split was not checked separately."
+    ],
+    "source_references": [
+     "Pricing and Product Change Log v4.2",
+     "Partner Configuration - TravelCo v3.1",
+     "Market Differences v1.6"
+    ],
+    "confidence": "High"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 6,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2241,
+    "cache_read_input_tokens": 11459,
+    "cache_creation_input_tokens": 4810
+   },
+   "api_equivalent_usd": 0.0428039,
+   "trace": [
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "TravelCo",
+      "market": "DE",
+      "channel": "all"
+     },
+     "output": "{\"ok\": true, \"partner\": \"TravelCo\", \"market\": \"DE\", \"channel\": \"all\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 8.85, \"previous\": 13.8, \"baseline\": 13.93, \"pct_vs_baseline\": -36.46, \"pct_vs_previous\": -35.85}, \"quote_rate\": {\"current\": 22.02, \"previous\": 34.69, \"baseline\": 34.73, \"pct_vs_baseline\": -36.6, \"pct_vs_previous\": -36.53}, \"conversion_rate\": {\"current\": 40.2, \"previous\": 39.78, \"baseline\": 40.11, \"pct_vs_baseline\": 0.21, \"pct_vs_previous\": 1.06}, \"avg_premium\": {\"current\": 48.48, \"previous\": 41.66, \"baseline\": 41.69, \"pct_vs_baseline\": 16.29, \"pct_vs_previous\": 16.37}, \"offers\": {\"current\": 1433.14, \"previous\": 1378.43, \"baseline\": 1389.25, \"pct_vs_baseline\": 3.16, \"pct_vs_previous\": 3.97}, \"purchases\": {\"current\": 126.86, \"previous\": 190.21, \"baseline\": 193.54, \"pct_vs_baseline\": -34.45, \"pct_vs_previous\": -33.31}, \"gws\": {\"current\": 6150.37, \"previous\": 7924.71, \"baseline\": 8068.71, \"pct_vs_baseline\": -23.78, \"pct_vs_previous\": -22.39}}}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "quote_rate",
+      "by": "market",
+      "partner": "TravelCo",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"quote_rate\", \"by\": \"market\", \"partner\": \"TravelCo\", \"market\": \"any\", \"groups\": [{\"group\": \"DE\", \"current\": 22.02, \"baseline\": 34.73, \"pct_change\": -36.6, \"share_of_volume_pct\": 66.14, \"rate_effect_points\": -8.34, \"mix_effect_points\": 0.32, \"share_of_change_pct\": 94.78}, {\"group\": \"FR\", \"current\": 33.08, \"baseline\": 33.28, \"pct_change\": -0.62, \"share_of_volume_pct\": 33.86, \"rate_effect_points\": -0.07, \"mix_effect_points\": -0.37, \"share_of_change_pct\": 5.22}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "TravelCo DE Trip Cancellation change October 2026"
+     },
+     "output": "{\"ok\": true, \"query\": \"TravelCo DE Trip Cancellation change October 2026\", \"results\": [{\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"TravelCo sells Trip Cancellation insurance in Germany (DE, web and app) and France (FR, web only).\\nOffer placement: the insurance offer is shown on the passenger details step of the booking flow. Since 2025 the offer banner shows the premium amount upfront, so price changes are directly visible to customers before they open the offer.\\nDE and FR use separate tariff tables. The DE and FR booking flows are technically identical; no TravelCo checkout releases were deployed in October or November 2026.\"}, {\"doc_name\": \"Pricing and Product Change Log\", \"version\": \"4.2\", \"topic\": \"pricing\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"2026-10-21 | TravelCo | DE | Trip Cancellation | Tariff increase of about 18 percent on all DE trip cancellation prices, driven by higher reinsurance costs. FR prices unchanged. Approved by Pricing Committee; no A/B test or holdout group was used.\\n2026-10-20 | RideNow | ES | Rider Accident | Launch of Rider Accident Plus tier at about EUR 26 per pass versus EUR 18 for Standard. Plus is pre-selected. Standard tier price unchanged.\\n2026-06-02 | ShopNest | DE,NL | Gadget Protection | Price alignment, average change below 2 percent.\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"tical; no TravelCo checkout releases were deployed in October or November 2026.\\nMarketing: TravelCo runs an autumn travel campaign in FR from 2026-10-15 to 2026-11-15. No campaign is running in DE.\\nSeasonality: autumn school holidays in several German states ran from 2026-10-12 to 2026-10-25, which normally raises booking volumes but historically has had little effect on attachment.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"is offered inside the checkout of partner businesses rather than sold directly.\\nProducts: Trip Cancellation (sold through TravelCo, a travel booking platform, in Germany DE and France FR), Gadget Protection (sold through ShopNest, an electronics e-commerce marketplace, in Germany DE and Netherlands NL), Rider Accident (sold through RideNow, an e-scooter and e-bike rental app, in Spain ES and Italy IT), Purchase Protection (sold through PayFlex, a buy-now-pay-later app, in the United Kingdom UK) and Ticket Protection (sold through StageTix, a live-event ticketing platform, in the United Kingdom UK).\"}, {\"doc_name\": \"Market Differences\", \"version\": \"1.6\", \"topic\": \"markets\", \"partner\": \"all\", \"market\": \"DE,FR,NL,ES,IT,UK\", \"text\": \"Germany (DE): customers are comparatively price sensitive for travel insurance; historical tests showed a price elasticity of attachment between -1.5 and -2.5 for Trip Cancellation.\\nFrance (FR): lower average premium than DE; travel insurance is often bundled with credit cards, which caps attachment.\\nNetherlands (NL): regulation requires an explicit, unticked opt-in for add-on insurance; extra steps in checkout historically reduce conversion noticeably.\\nSpain (ES) and Italy (IT): mobility insurance is bought per rental; customers accept pre-selected options more often than in northern markets.\"}]}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "partner",
+      "partner": "any",
+      "market": "DE"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"partner\", \"partner\": \"any\", \"market\": \"DE\", \"groups\": [{\"group\": \"ShopNest\", \"current\": 11.22, \"baseline\": 11.21, \"pct_change\": 0.13, \"share_of_volume_pct\": 53.23, \"rate_effect_points\": 0.01, \"mix_effect_points\": -0.68, \"share_of_change_pct\": 30.29}, {\"group\": \"TravelCo\", \"current\": 8.85, \"baseline\": 13.93, \"pct_change\": -36.46, \"share_of_volume_pct\": 46.77, \"rate_effect_points\": -2.22, \"mix_effect_points\": 0.69, \"share_of_change_pct\": 69.71}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-TRAVELCO-DE-ALL-attachment_rate",
+   "structured_output": {
+    "verdict": "PASS",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": true,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": [
+     "Minor: the limitation says the channel split was not checked, but the evidence pack has one (app -40%, web -35%). It could have been cited as support for the segment-wide pattern. This does not change the verdict."
+    ]
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 674,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 6798
+   },
+   "api_equivalent_usd": 0.0340537,
+   "trace": []
+  },
+  {
+   "label": "pass1:a1:investigate:INC-20261102-PAYFLEX-UK-APP-attachment_rate",
+   "structured_output": {
+    "incident_id": "INC-20261102-PAYFLEX-UK-APP-attachment_rate",
+    "title": "PayFlex UK app Purchase Protection attachment rate rose since 23 October",
+    "summary": "Attachment rate for Purchase Protection in the PayFlex UK app rose from 7.71% to 10.94% (+41.93%) in the 14 days to 2026-11-02. The rise began on 2026-10-23 and is sustained. The web channel did not rise (-2.4%).",
+    "metric": "attachment_rate",
+    "partner": "PayFlex",
+    "market": "UK",
+    "channel": "app",
+    "current_value": 10.94,
+    "baseline_value": 7.71,
+    "percentage_change": 41.93,
+    "change_start_date": "2026-10-23",
+    "driver_class": "placement",
+    "likely_reason": "The rise may be linked to PayFlex app release 8.2 (2026-10-23), which replaced a link to a separate protection page with an opt-in toggle on the instalment plan screen, so more customers reached the quote step.",
+    "hypotheses": [
+     {
+      "statement": "App release 8.2 moved the offer onto the instalment plan screen as an opt-in toggle, raising how many customers see and engage with the quote.",
+      "status": "supported",
+      "evidence": "Release rolled out 2026-10-23 to all UK app users (app only), matching the change start date and app-only scope. Quote rate rose 40.05% in the app while conversion moved only 1.34%."
+     },
+     {
+      "statement": "A price change drove the increase.",
+      "status": "refuted",
+      "evidence": "Premiums last changed in March 2026; app avg premium moved -1.6%."
+     },
+     {
+      "statement": "More traffic reaching the offer drove the increase.",
+      "status": "refuted",
+      "evidence": "App offers rose only 3.47%, far less than the 41.93% attachment rise."
+     },
+     {
+      "statement": "The toggle was pre-selected for customers (default selection).",
+      "status": "inconclusive",
+      "evidence": "The release is described as an opt-in toggle; no document says it is pre-ticked, so a default effect cannot be confirmed."
+     }
+    ],
+    "evidence": [
+     "[Data] funnel_compare (PayFlex UK app): attachment rate 10.94% vs 7.71% baseline (+41.93%); quote rate 25.59% vs 18.28% (+40.05%); conversion rate 42.73% vs 42.16% (+1.34%).",
+     "[Data] funnel_compare (PayFlex UK app): offers +3.47% and avg premium -1.6%, so neither traffic nor price explains the rise.",
+     "[Data] Incident record: localised to app channel, web -2.4%; change start 2026-10-23 and sustained.",
+     "[Context] Partner Configuration - PayFlex v1.0: app release 8.2 rolled out 2026-10-23 to all UK app users (web unchanged), replacing a link to a separate protection page with an opt-in toggle on the instalment plan screen showing the monthly cost.",
+     "[Context] Partner Configuration - PayFlex v1.0: Purchase Protection premiums were last changed in March 2026."
+    ],
+    "limitations": [
+     "PayFlex sells in the UK only, so there is no same-partner peer market to compare against.",
+     "No A/B test separates the release from other app changes.",
+     "Customer complaints and cancellations (November report) were not available, so the quality of the extra purchases is unknown.",
+     "The related quote_rate figure in the incident record (23.0) is for a wider scope than the app-only funnel figure (25.59); the direction is the same."
+    ],
+    "source_references": [
+     "Partner Configuration - PayFlex v1.0"
+    ],
+    "confidence": "High"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 5,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2076,
+    "cache_read_input_tokens": 11389,
+    "cache_creation_input_tokens": 4094
+   },
+   "api_equivalent_usd": 0.0382829,
+   "trace": [
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "PayFlex",
+      "market": "UK",
+      "channel": "app"
+     },
+     "output": "{\"ok\": true, \"partner\": \"PayFlex\", \"market\": \"UK\", \"channel\": \"app\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 10.94, \"previous\": 7.71, \"baseline\": 7.71, \"pct_vs_baseline\": 41.93, \"pct_vs_previous\": 41.84}, \"quote_rate\": {\"current\": 25.59, \"previous\": 18.21, \"baseline\": 18.28, \"pct_vs_baseline\": 40.05, \"pct_vs_previous\": 40.57}, \"conversion_rate\": {\"current\": 42.73, \"previous\": 42.35, \"baseline\": 42.16, \"pct_vs_baseline\": 1.34, \"pct_vs_previous\": 0.9}, \"avg_premium\": {\"current\": 9.36, \"previous\": 9.57, \"baseline\": 9.51, \"pct_vs_baseline\": -1.6, \"pct_vs_previous\": -2.21}, \"offers\": {\"current\": 1180.21, \"previous\": 1153.36, \"baseline\": 1140.68, \"pct_vs_baseline\": 3.47, \"pct_vs_previous\": 2.33}, \"purchases\": {\"current\": 129.07, \"previous\": 88.93, \"baseline\": 87.89, \"pct_vs_baseline\": 46.85, \"pct_vs_previous\": 45.14}, \"gws\": {\"current\": 1208.16, \"previous\": 851.25, \"baseline\": 836.06, \"pct_vs_baseline\": 44.51, \"pct_vs_previous\": 41.93}}}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "market",
+      "partner": "PayFlex",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"market\", \"partner\": \"PayFlex\", \"market\": \"any\", \"groups\": [{\"group\": \"UK\", \"current\": 9.73, \"baseline\": 7.52, \"pct_change\": 29.34, \"share_of_volume_pct\": 100.0, \"rate_effect_points\": 2.21, \"mix_effect_points\": 0.0, \"share_of_change_pct\": 100.0}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "PayFlex UK app Purchase Protection change October 2026"
+     },
+     "output": "{\"ok\": true, \"query\": \"PayFlex UK app Purchase Protection change October 2026\", \"results\": [{\"doc_name\": \"Partner Configuration - PayFlex\", \"version\": \"1.0\", \"topic\": \"partner_configuration\", \"partner\": \"PayFlex\", \"market\": \"UK\", \"text\": \"2026. PayFlex shares app event data weekly through the Partner Growth Manager.\\nCustomer complaints and cancellations for Purchase Protection are reported monthly; the November report is due on 2026-12-05.\"}, {\"doc_name\": \"Partner Configuration - PayFlex\", \"version\": \"1.0\", \"topic\": \"partner_configuration\", \"partner\": \"PayFlex\", \"market\": \"UK\", \"text\": \"PayFlex is a buy-now-pay-later (BNPL) app in the United Kingdom (UK). It sells Purchase Protection (accidental damage and theft cover for items bought on instalments) in its app and on the web checkout.\\nApp release 8.2 was rolled out to all UK app users on 2026-10-23 (app only; web unchanged). It replaced the link to a separate protection page with an opt-in toggle directly on the instalment plan screen, showing the monthly cost added to each instalment.\\nPremiums for Purchase Protection were last changed in March 2026. PayFlex shares app event data weekly through the Partner Growth Manager.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"is offered inside the checkout of partner businesses rather than sold directly.\\nProducts: Trip Cancellation (sold through TravelCo, a travel booking platform, in Germany DE and France FR), Gadget Protection (sold through ShopNest, an electronics e-commerce marketplace, in Germany DE and Netherlands NL), Rider Accident (sold through RideNow, an e-scooter and e-bike rental app, in Spain ES and Italy IT), Purchase Protection (sold through PayFlex, a buy-now-pay-later app, in the United Kingdom UK) and Ticket Protection (sold through StageTix, a live-event ticketing platform, in the United Kingdom UK).\"}, {\"doc_name\": \"Partner Configuration - TravelCo\", \"version\": \"3.1\", \"topic\": \"partner_configuration\", \"partner\": \"TravelCo\", \"market\": \"DE,FR\", \"text\": \"TravelCo sells Trip Cancellation insurance in Germany (DE, web and app) and France (FR, web only).\\nOffer placement: the insurance offer is shown on the passenger details step of the booking flow. Since 2025 the offer banner shows the premium amount upfront, so price changes are directly visible to customers before they open the offer.\\nDE and FR use separate tariff tables. The DE and FR booking flows are technically identical; no TravelCo checkout releases were deployed in October or November 2026.\"}, {\"doc_name\": \"Partner Configuration - StageTix\", \"version\": \"1.0\", \"topic\": \"partner_configuration\", \"partner\": \"StageTix\", \"market\": \"UK\", \"text\": \"one-line link instead of the usual expanded panel with price and cover summary.\\nA stadium-tour on-sale ran in queue mode on web and app from 2026-10-24 to 2026-11-02. StageTix expected around twice its normal traffic, with a high share of first-time buyers.\\nTicket Protection prices were unchanged in 2026. Queue mode is configured by StageTix and can be adjusted per event.\"}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-PAYFLEX-UK-APP-attachment_rate",
+   "structured_output": {
+    "verdict": "FAIL",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": false,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": [
+     "The last limitation says the incident record's quote_rate (23.0) is 'for a wider scope' than the app-only figure (25.59). Nothing in the incident record, evidence pack or tool results says this. The incident is app-scoped, and the related_changes gws (1553.99 vs 1208.16) and purchases (164.57 vs 129.07) also differ from the funnel figures. The scope explanation is invented. It should say the figures differ for an unknown reason, for example a different calculation method, and that the direction is the same.",
+     "The core finding holds up. Timing, scope (app only, web -2.4%) and funnel stage (quote rate +40%, conversion +1%) match release 8.2. The High confidence and the 'supported' status are consistent with the definitions. The only peer that moved is StageTix, and it moved the other way (-33.76%), so it is not contrary evidence. The fix is limited to correcting the unsupported limitation."
+    ]
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1103,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 5892
+   },
+   "api_equivalent_usd": 0.0347197,
+   "trace": []
+  },
+  {
+   "label": "pass1:a1:investigate:INC-20261102-SHOPNEST-NL-APP-attachment_rate",
+   "structured_output": {
+    "incident_id": "INC-20261102-SHOPNEST-NL-APP-attachment_rate",
+    "title": "ShopNest NL app Gadget Protection attachment rate fell about 31%",
+    "summary": "Attachment rate for ShopNest Gadget Protection in the NL app fell from 11.44% to 7.86% (-31.34%). The drop started around 2026-10-24 and is sustained. NL web did not fall (+2.3%).",
+    "metric": "attachment_rate",
+    "partner": "ShopNest",
+    "market": "NL",
+    "channel": "app",
+    "current_value": 7.86,
+    "baseline_value": 11.44,
+    "percentage_change": -31.34,
+    "change_start_date": "2026-10-24",
+    "driver_class": "checkout_ux",
+    "likely_reason": "The drop may be linked to ShopNest app release 5.4, which on 2026-10-24 moved the insurance consent to a separate post-payment screen with an explicit tick box, and this is consistent with lower conversion.",
+    "hypotheses": [
+     {
+      "statement": "App release 5.4 checkout redesign (separate consent screen with explicit checkbox) reduced conversion in the NL app",
+      "status": "supported",
+      "evidence": "Release rolled out to NL app on 2026-10-24, matching the change start date. Conversion rate fell from 44.48 to 30.43 while quote rate was stable (25.82 vs 25.72). Web, with unchanged checkout, did not fall."
+     },
+     {
+      "statement": "Price change reduced attachment",
+      "status": "refuted",
+      "evidence": "Average premium is flat (74.29 vs 74.48). The last documented price change was June 2026."
+     },
+     {
+      "statement": "Fewer customers reached the offer (traffic)",
+      "status": "refuted",
+      "evidence": "Offers per day rose slightly (932.86 vs 924.57) and quote rate was stable."
+     },
+     {
+      "statement": "ShopNest-wide or web placement issue (e.g. DE web release W-2210)",
+      "status": "refuted",
+      "evidence": "W-2210 affects DE web only. NL web attachment rose from 11.51 to 11.77. DE overall is flat (11.22 vs 11.21)."
+     }
+    ],
+    "evidence": [
+     "[Data] funnel_compare ShopNest NL app: conversion rate 30.43 vs baseline 44.48 (-31.6%), quote rate 25.82 vs 25.72 (+0.38%), so the fall sits at the conversion step.",
+     "[Data] funnel_compare: average premium 74.29 vs 74.48 and offers per day 932.86 vs 924.57, so neither price nor traffic moved.",
+     "[Data] breakdown by channel (ShopNest NL): app accounts for 100.01% of the change; web is 11.77 vs 11.51.",
+     "[Data] breakdown by market (ShopNest): DE is flat at 11.22 vs 11.21; BE was excluded because it failed reliability gates.",
+     "[Context] Partner Configuration - ShopNest v2.5: app release 5.4 reached NL app users on 2026-10-24 and moved the consent step to a separate screen after payment details, with an explicit checkbox; web checkout is unchanged.",
+     "[Context] Partner Configuration - ShopNest v2.5: release 5.4 is scheduled for DE app users on 2026-11-16, so DE app is a possible follow-up check."
+    ],
+    "limitations": [
+     "No A/B test exists, so the effect of release 5.4 cannot be separated from other app changes on the same date.",
+     "App funnel drop-off logs by step have not been reviewed; they would show where customers leave the new consent screen.",
+     "The incident window starts 2026-10-20, before the change date, so the current figure includes some pre-change days."
+    ],
+    "source_references": [
+     "Partner Configuration - ShopNest v2.5",
+     "Anomaly Investigation Playbook v1.1"
+    ],
+    "confidence": "High"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 6,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2057,
+    "cache_read_input_tokens": 11391,
+    "cache_creation_input_tokens": 4734
+   },
+   "api_equivalent_usd": 0.0406531,
+   "trace": [
+    {
+     "tool": "funnel_compare",
+     "input": {
+      "partner": "ShopNest",
+      "market": "NL",
+      "channel": "app"
+     },
+     "output": "{\"ok\": true, \"partner\": \"ShopNest\", \"market\": \"NL\", \"channel\": \"app\", \"windows\": {\"current\": \"2026-10-20..2026-11-02\", \"previous\": \"2026-10-06..2026-10-19\", \"baseline\": \"2026-09-22..2026-10-19\"}, \"metrics\": {\"attachment_rate\": {\"current\": 7.86, \"previous\": 11.3, \"baseline\": 11.44, \"pct_vs_baseline\": -31.34, \"pct_vs_previous\": -30.47}, \"quote_rate\": {\"current\": 25.82, \"previous\": 25.59, \"baseline\": 25.72, \"pct_vs_baseline\": 0.38, \"pct_vs_previous\": 0.9}, \"conversion_rate\": {\"current\": 30.43, \"previous\": 44.15, \"baseline\": 44.48, \"pct_vs_baseline\": -31.6, \"pct_vs_previous\": -31.09}, \"avg_premium\": {\"current\": 74.29, \"previous\": 74.16, \"baseline\": 74.48, \"pct_vs_baseline\": -0.26, \"pct_vs_previous\": 0.17}, \"offers\": {\"current\": 932.86, \"previous\": 931.21, \"baseline\": 924.57, \"pct_vs_baseline\": 0.9, \"pct_vs_previous\": 0.18}, \"purchases\": {\"current\": 73.29, \"previous\": 105.21, \"baseline\": 105.79, \"pct_vs_baseline\": -30.72, \"pct_vs_previous\": -30.35}, \"gws\": {\"current\": 5444.32, \"previous\": 7803.14, \"baseline\": 7879.03, \"pct_vs_baseline\": -30.9, \"pct_vs_previous\": -30.23}}}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "market",
+      "partner": "ShopNest",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"market\", \"partner\": \"ShopNest\", \"market\": \"any\", \"groups\": [{\"group\": \"BE\", \"current\": 7.67, \"baseline\": 11.45, \"pct_change\": -33.03, \"share_of_volume_pct\": 7.02, \"rate_effect_points\": -0.31, \"mix_effect_points\": -0.24, \"share_of_change_pct\": 43.65, \"warning\": \"segment rejected by reliability gates (stale or incomplete data): do not use as evidence\"}, {\"group\": \"DE\", \"current\": 11.22, \"baseline\": 11.21, \"pct_change\": 0.13, \"share_of_volume_pct\": 51.19, \"rate_effect_points\": 0.01, \"mix_effect_points\": -0.37, \"share_of_change_pct\": 28.82}, {\"group\": \"NL\", \"current\": 9.03, \"baseline\": 11.46, \"pct_change\": -21.23, \"share_of_volume_pct\": 41.79, \"rate_effect_points\": -0.95, \"mix_effect_points\": 0.6, \"share_of_change_pct\": 27.53}]}",
+     "is_error": false
+    },
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "ShopNest NL app release checkout change October"
+     },
+     "output": "{\"ok\": true, \"query\": \"ShopNest NL app release checkout change October\", \"results\": [{\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"ShopNest sells Gadget Protection (2-year accidental damage and theft cover) for electronics in Germany (DE) and the Netherlands (NL), on web and in the mobile app.\\nApp release 5.4 was rolled out to NL app users on 2026-10-24. It redesigned the checkout: the insurance consent step was moved from the basket page to a separate confirmation screen shown after payment details are entered, and the customer must tick an explicit consent checkbox there.\\nRelease 5.4 is scheduled for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\"}, {\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\\nWeb release W-2210 was deployed to ShopNest DE web product pages on 2026-10-22 (DE only, NL web not affected). It lazy-loads the lower part of the product page, so the insurance offer widget is now rendered only when the customer scrolls down to the delivery options section. ShopNest reports no change in DE web product page sessions or orders after the release.\\nShopNest shares app funnel event logs (screen views and drop-off per step) on request through the Partner Manager, usually within 3 business days.\"}, {\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"r step) on request through the Partner Manager, usually within 3 business days.\\nGadget Protection prices for ShopNest were last changed in June 2026.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"is offered inside the checkout of partner businesses rather than sold directly.\\nProducts: Trip Cancellation (sold through TravelCo, a travel booking platform, in Germany DE and France FR), Gadget Protection (sold through ShopNest, an electronics e-commerce marketplace, in Germany DE and Netherlands NL), Rider Accident (sold through RideNow, an e-scooter and e-bike rental app, in Spain ES and Italy IT), Purchase Protection (sold through PayFlex, a buy-now-pay-later app, in the United Kingdom UK) and Ticket Protection (sold through StageTix, a live-event ticketing platform, in the United Kingdom UK).\"}, {\"doc_name\": \"Anomaly Investigation Playbook\", \"version\": \"1.1\", \"topic\": \"investigation\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"Step 1: confirm the change with the data: check the change start date, the previous period and the baseline.\\nStep 2: decompose: quote rate vs conversion rate vs average premium vs volume.\\nStep 3: localise: compare the affected market with other markets of the same partner, and channels within the market. A change limited to one channel points to channel-specific causes such as an app release.\\nStep 4: match the timing against the change log, partner releases, campaigns and seasonality. Timing alignment is supporting evidence, not proof of causation.\"}]}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "channel",
+      "partner": "ShopNest",
+      "market": "NL"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"channel\", \"partner\": \"ShopNest\", \"market\": \"NL\", \"groups\": [{\"group\": \"app\", \"current\": 7.86, \"baseline\": 11.44, \"pct_change\": -31.34, \"share_of_volume_pct\": 70.06, \"rate_effect_points\": -2.5, \"mix_effect_points\": 0.07, \"share_of_change_pct\": 100.01}, {\"group\": \"web\", \"current\": 11.77, \"baseline\": 11.51, \"pct_change\": 2.28, \"share_of_volume_pct\": 29.94, \"rate_effect_points\": 0.08, \"mix_effect_points\": -0.08, \"share_of_change_pct\": -0.01}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-SHOPNEST-NL-APP-attachment_rate",
+   "structured_output": {
+    "verdict": "PASS",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": true,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": []
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 563,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 6507
+   },
+   "api_equivalent_usd": 0.0317797,
+   "trace": []
+  }
+ ]
+}

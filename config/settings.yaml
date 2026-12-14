@@ -1,0 +1,34 @@
+# All thresholds in one place. Values were fixed before the experiment; see README > Experiment.
+data:
+  data_end_date: "2026-11-02"
+  history_days: 90
+  random_seed: 42
+  max_invalid_ratio: 0.05
+  max_data_age_days: 3
+
+windows:
+  current_days: 14
+  baseline_days: 28
+
+detection:
+  fdr_q: 0.05                 # Benjamini-Hochberg false discovery rate across all tests in a run
+  min_change_pct:             # practical-significance gate (absolute % change vs baseline)
+    attachment_rate: 10
+    quote_rate: 10
+    conversion_rate: 10
+    avg_premium: 10
+    offers: 15
+    purchases: 15
+    gws: 15
+  min_expected_events: 30     # volume floor: purchases expected in the current window at baseline rate
+  min_window_coverage: 0.8    # share of days present in current and baseline windows
+  cusum_k: 0.5
+  cusum_h: 4.0
+
+models:
+  investigator: claude-opus-5-5
+  investigator_effort: medium
+  reviewer: claude-opus-5-5
+  reviewer_effort: low
+  max_turns: 10
+  claude_code: sonnet          # model for --backend claude-code (claude.ai plan); sonnet stretches Pro limits

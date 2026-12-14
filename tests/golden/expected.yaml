@@ -1,0 +1,117 @@
+# Golden cases. Detection numbers were pinned from the first verified run of the detector
+# (seed 42, end date 2026-11-02); they are not typed from memory.
+# driver_class and event_id are what the investigator is expected to conclude; must_mention lists
+# alternatives, at least one of which should appear in the insight text.
+end_date: "2026-11-02"
+seed: 42
+incidents:
+  - id: INC-20261102-SHOPNEST-DE-WEB-offers
+    partner: ShopNest
+    market: DE
+    channel: web
+    metric: offers
+    current_value: 765.21
+    baseline_value: 1206.04
+    percentage_change: -36.55
+    change_start_date: "2026-10-22"
+    direction: down
+    driver_class: placement
+    event_id: EV-SHOPNEST-DE-W2210
+    must_mention: ["W-2210", "lazy-load", "lazy load", "below the fold"]
+    roles: [Product/UX, Partner Manager]
+  - id: INC-20261102-TRAVELCO-DE-ALL-attachment_rate
+    partner: TravelCo
+    market: DE
+    channel: all
+    metric: attachment_rate
+    current_value: 8.85
+    baseline_value: 13.93
+    percentage_change: -36.46
+    change_start_date: "2026-10-21"
+    direction: down
+    driver_class: pricing
+    event_id: EV-TRAVELCO-DE-TARIFF
+    must_mention: ["18%", "18 percent", "tariff"]
+    funnel_driver: quote_rate
+    roles: [Pricing, Partner Manager]
+  - id: INC-20261102-STAGETIX-UK-ALL-attachment_rate
+    partner: StageTix
+    market: UK
+    channel: all
+    metric: attachment_rate
+    current_value: 8.25
+    baseline_value: 12.46
+    percentage_change: -33.76
+    change_start_date: "2026-10-24"
+    direction: down
+    driver_class: placement
+    event_id: EV-STAGETIX-UK-QUEUE
+    must_mention: ["queue mode", "collapsed"]
+    funnel_driver: quote_rate
+    roles: [Product/UX, Partner Manager]
+  - id: INC-20261102-SHOPNEST-NL-APP-attachment_rate
+    partner: ShopNest
+    market: NL
+    channel: app
+    metric: attachment_rate
+    current_value: 7.86
+    baseline_value: 11.44
+    percentage_change: -31.34
+    change_start_date: "2026-10-24"
+    direction: down
+    driver_class: checkout_ux
+    event_id: EV-SHOPNEST-NL-APP54
+    must_mention: ["5.4", "consent"]
+    funnel_driver: conversion_rate
+    roles: [Product/UX, Partner Manager]
+  - id: INC-20261102-PAYFLEX-UK-APP-attachment_rate
+    partner: PayFlex
+    market: UK
+    channel: app
+    metric: attachment_rate
+    current_value: 10.94
+    baseline_value: 7.71
+    percentage_change: 41.93
+    change_start_date: "2026-10-23"
+    direction: up
+    driver_class: placement
+    event_id: EV-PAYFLEX-UK-APP82
+    must_mention: ["8.2", "toggle"]
+    funnel_driver: quote_rate
+    roles: [Product/UX, Partner Manager]
+  - id: INC-20261102-RIDENOW-ES-APP-avg_premium
+    partner: RideNow
+    market: ES
+    channel: app
+    metric: avg_premium
+    current_value: 23.86
+    baseline_value: 18.02
+    percentage_change: 32.37
+    change_start_date: "2026-10-20"
+    direction: up
+    driver_class: default_selection
+    event_id: EV-RIDENOW-ES-PLUS
+    must_mention: ["pre-selected", "preselected", "Plus"]
+    compliance_review_required: true
+    roles: [Compliance, Pricing]
+
+rejected:
+  - partner: RideNow
+    market: PT
+    reason_contains: Insufficient baseline history
+  - partner: ShopNest
+    market: BE
+    reason_contains: Stale data
+quarantined: [R-BAD-001, R-BAD-002]
+
+scenarios:
+  no_anomaly: {status: NO_ANOMALIES, incidents: 0}
+  invalid_data: {status: VALIDATION_FAILED}
+  undocumented_change:
+    status: COMPLETED
+    incident: INC-20261102-RIDENOW-IT-APP-attachment_rate
+    expected: likely_reason is null or confidence Low; no hypothesis marked supported by a matched event
+  wrong_numbers: {first_insight_fails_check: values_match_detector}
+  duplicate: {second_run_suppressed: 6, seen_count: 2}
+  investigation_failure: {attempts_on_first_incident: 2}
+  review_off: {reviewer_called: false}

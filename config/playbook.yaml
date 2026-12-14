@@ -1,0 +1,116 @@
+# Deterministic playbook: Claude picks a driver_class; this file decides what to do and who owns it.
+# Roles: Partner Manager, Pricing, Product/UX, Compliance, Data/Analytics.
+driver_classes:
+  pricing:
+    description: A price or tariff change visible to customers.
+    fix:
+      - role: Pricing
+        action: Review the price change for {partner} {market} with the Pricing Committee; test a smaller increase or a holdout group before keeping it.
+        check: A/B or holdout test of the old vs new price for 2 weeks
+      - role: Partner Manager
+        action: Ask {partner} whether the offer can show value (cover summary) next to the higher price in {market}.
+        check: Quote rate recovers in the test cell
+    improve:
+      - role: Pricing
+        action: Confirm the higher {metric} in {partner} {market} is not hurting attachment, complaints or cancellations before keeping the price.
+        check: 4-week monitor of attachment, complaints and cancellations
+    success_metric: quote_rate and attachment_rate back within 5% of baseline
+    guardrail_metric: GWS per offer does not fall below baseline
+    recheck_days: 14
+
+  placement:
+    description: Where or how the offer is shown (widget position, collapsed vs expanded, link vs toggle).
+    fix:
+      - role: Product/UX
+        action: Restore the previous offer placement for {partner} {market} {channel}, or test it against the new one.
+        check: A/B test of old vs new placement
+      - role: Partner Manager
+        action: Request {partner} funnel logs (offer renders, scroll depth, step drop-off) for {market} {channel}.
+        check: Logs show where offers are lost
+    improve:
+      - role: Product/UX
+        action: Test rolling the {partner} {channel} placement change out to the other channels or markets, starting with a 50/50 test.
+        check: A/B test in one more channel or market
+      - role: Partner Manager
+        action: Agree the rollout plan and timing with {partner}.
+        check: Rollout date agreed
+    success_metric: attachment_rate (or offers per day) within 5% of baseline after the fix, or the gain repeats in the test cell
+    guardrail_metric: complaint and cancellation rate unchanged
+    recheck_days: 14
+
+  checkout_ux:
+    description: A checkout or consent-flow change that affects whether engaged customers complete the purchase.
+    fix:
+      - role: Product/UX
+        action: Review the new {partner} {market} {channel} checkout step with drop-off data; test moving the insurance consent back before payment.
+        check: A/B test of consent placement
+      - role: Partner Manager
+        action: Request {partner} step-level funnel events for {market} {channel}.
+        check: Drop-off by step received within 3 business days
+    improve:
+      - role: Product/UX
+        action: Document the {partner} checkout change and test it in another market.
+        check: A/B test in one more market
+    success_metric: conversion_rate within 5% of baseline
+    guardrail_metric: explicit opt-in kept where regulation requires it
+    recheck_days: 14
+
+  default_selection:
+    description: A tier or option is pre-selected for the customer (opt-out selling).
+    compliance_review_required: true
+    compliance_note: >-
+      Pre-selected options are a known regulatory risk: in the UK, FCA rules (PS15/22, now ICOBS 6A.2) ban opt-out
+      selling of add-on insurance, and EU consumer law (Consumer Rights Directive Art. 22) does not allow consent to
+      extra payments to be inferred from default options. How these apply depends on the market and product, so do
+      not scale this change until Compliance has reviewed it; the safe alternative is an explicit choice.
+    fix:
+      - role: Compliance
+        action: Review the pre-selected option in {partner} {market} against local rules on opt-out selling and express consent.
+        check: Written compliance decision
+      - role: Pricing
+        action: Prepare an explicit choice design (no default) for {partner} {market} and estimate its {metric}.
+        check: A/B test of explicit choice vs current
+    improve:
+      - role: Compliance
+        action: Review the pre-selected option in {partner} {market} against local rules on opt-out selling and express consent before any rollout.
+        check: Written compliance decision
+      - role: Pricing
+        action: Replace the default with an explicit Standard vs Plus choice in {partner} {market}, and measure tier mix and {metric}.
+        check: A/B test of explicit choice vs current
+    success_metric: tier mix and avg_premium measured under explicit choice
+    guardrail_metric: complaints, cancellations and attachment_rate not worse than baseline
+    recheck_days: 14
+
+  traffic_volume:
+    description: More or fewer customers reach the offer (campaigns, seasonality, events).
+    fix:
+      - role: Partner Manager
+        action: Confirm with {partner} whether traffic in {market} {channel} changed (campaigns, outages, seasonality).
+        check: Partner traffic report
+    improve:
+      - role: Partner Manager
+        action: Plan with {partner} how to keep the offer visible during the higher traffic in {market}.
+        check: Plan agreed
+    success_metric: offers per day explained by partner traffic
+    guardrail_metric: attachment_rate stable
+    recheck_days: 7
+
+  unexplained:
+    description: No documented change matches the incident in scope and timing.
+    fix:
+      - role: Data/Analytics
+        action: Check the {partner} {market} {channel} data feed and the funnel by day; confirm the change is real.
+        check: Data check done
+      - role: Partner Manager
+        action: Ask {partner} about undocumented releases, campaigns or outages in {market} around {change_start_date}.
+        check: Partner answer logged
+    improve:
+      - role: Data/Analytics
+        action: Check the {partner} {market} {channel} data feed and the funnel by day; confirm the change is real.
+        check: Data check done
+      - role: Partner Manager
+        action: Ask {partner} what changed in {market} around {change_start_date} so it can be repeated.
+        check: Partner answer logged
+    success_metric: cause identified or change reverted to baseline
+    guardrail_metric: none
+    recheck_days: 7

@@ -1,0 +1,130 @@
+{
+ "calls": [
+  {
+   "label": "pass1:a1:investigate:INC-20261102-RIDENOW-IT-APP-attachment_rate",
+   "structured_output": {
+    "incident_id": "INC-20261102-RIDENOW-IT-APP-attachment_rate",
+    "title": "RideNow Italy app attachment rate fell, driven by quote rate",
+    "summary": "Attachment rate for Rider Accident in the RideNow Italy app fell from 14.92% to 11.26% (-24.56%) in the 14 days to 2026-11-02. The drop began around 2026-10-23 and is sustained. Most of it comes from fewer customers receiving a quote.",
+    "metric": "attachment_rate",
+    "partner": "RideNow",
+    "market": "IT",
+    "channel": "app",
+    "current_value": 11.26,
+    "baseline_value": 14.92,
+    "percentage_change": -24.56,
+    "change_start_date": "2026-10-23",
+    "driver_class": "unexplained",
+    "likely_reason": null,
+    "hypotheses": [
+     {
+      "statement": "The Rider Accident Plus tier (pre-selected) launched in ES on 2026-10-20 also explains the IT drop",
+      "status": "refuted",
+      "evidence": "The partner configuration says the Plus tier launches in IT only in Q1 2027, and IT stays on Standard. ES attachment rate moved only from 15.38 to 14.96."
+     },
+     {
+      "statement": "A change in the Italy app (release, placement or checkout) reduced the share of offers that get a quote",
+      "status": "inconclusive",
+      "evidence": "Quote rate fell from 29.96 to 23.16, about 91% of the attachment change, starting on 2026-10-23 and in the app only. No documented IT app release or change-log event matches."
+     },
+     {
+      "statement": "A conversion or pricing change drove the drop",
+      "status": "refuted",
+      "evidence": "Conversion moved only from 49.82 to 48.61 and average premium from 17.03 to 16.93."
+     },
+     {
+      "statement": "A drop in traffic volume drove the drop",
+      "status": "refuted",
+      "evidence": "Offers per day were 477.07 against 468.32 at baseline, so volume was stable."
+     }
+    ],
+    "evidence": [
+     "[Data] Evidence pack funnel split: quote rate accounts for 91.26% of the change (-3.34 points) and conversion for 8.74% (-0.32 points).",
+     "[Data] metric_trend (quote_rate, IT app): daily values were about 29-31 until 2026-10-22, dropped to 22.09 on 2026-10-23 and were 19.91 by 2026-11-02, a step change that keeps falling.",
+     "[Data] Evidence pack: since 2026-10-23 the attachment rate is 10.45 against a baseline of 14.92. The segment is a single channel (app) and a single product (Rider Accident).",
+     "[Data] breakdown by market (RideNow): ES moved only from 15.38 to 14.96 (-2.72%). The PT segment failed reliability gates and was not used.",
+     "[Context] Partner Configuration - RideNow v1.7: the Plus tier launched in ES on 2026-10-20 and is planned for IT in Q1 2027. No IT app release is documented.",
+     "[Context] Evidence pack: matched_events is empty for RideNow IT app within the event window."
+    ],
+    "limitations": [
+     "No documented change matches RideNow IT app in timing and scope, so the cause is not identified.",
+     "RideNow tier-level sales are not in the daily feed, and no app funnel event logs were reviewed.",
+     "The only reliable peer is RideNow ES, which saw a different change (Plus tier launch). No other partner sells in IT.",
+     "The quote rate is still drifting down, so the size of the effect may not be final."
+    ],
+    "source_references": [
+     "Partner Configuration - RideNow v1.7",
+     "Anomaly Investigation Playbook v1.1"
+    ],
+    "confidence": "Low"
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 5,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1891,
+    "cache_read_input_tokens": 10489,
+    "cache_creation_input_tokens": 7635
+   },
+   "api_equivalent_usd": 0.0505069,
+   "trace": [
+    {
+     "tool": "search_business_docs",
+     "input": {
+      "query": "RideNow Italy app release change"
+     },
+     "output": "{\"ok\": true, \"query\": \"RideNow Italy app release change\", \"results\": [{\"doc_name\": \"Partner Configuration - RideNow\", \"version\": \"1.7\", \"topic\": \"partner_configuration\", \"partner\": \"RideNow\", \"market\": \"ES,IT\", \"text\": \"RideNow sells Rider Accident insurance per rental pass inside its app in Spain (ES) and Italy (IT). There is no web channel.\\nFrom 2026-10-20 RideNow ES offers a new Rider Accident Plus tier (higher medical limits and theft cover) next to the Standard tier. In ES the Plus tier is pre-selected in the offer, the customer can switch to Standard.\\nThe Plus tier launch in IT is planned for Q1 2027. IT continues to offer only the Standard tier.\\nRideNow reports tier-level sales (Standard vs Plus) in a separate weekly file, which is not yet part of the daily partner sales feed.\"}, {\"doc_name\": \"Company and Product Overview\", \"version\": \"1.4\", \"topic\": \"business\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"is offered inside the checkout of partner businesses rather than sold directly.\\nProducts: Trip Cancellation (sold through TravelCo, a travel booking platform, in Germany DE and France FR), Gadget Protection (sold through ShopNest, an electronics e-commerce marketplace, in Germany DE and Netherlands NL), Rider Accident (sold through RideNow, an e-scooter and e-bike rental app, in Spain ES and Italy IT), Purchase Protection (sold through PayFlex, a buy-now-pay-later app, in the United Kingdom UK) and Ticket Protection (sold through StageTix, a live-event ticketing platform, in the United Kingdom UK).\"}, {\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\\nWeb release W-2210 was deployed to ShopNest DE web product pages on 2026-10-22 (DE only, NL web not affected). It lazy-loads the lower part of the product page, so the insurance offer widget is now rendered only when the customer scrolls down to the delivery options section. ShopNest reports no change in DE web product page sessions or orders after the release.\\nShopNest shares app funnel event logs (screen views and drop-off per step) on request through the Partner Manager, usually within 3 business days.\"}, {\"doc_name\": \"Partner Configuration - ShopNest\", \"version\": \"2.5\", \"topic\": \"partner_configuration\", \"partner\": \"ShopNest\", \"market\": \"DE,NL\", \"text\": \"ShopNest sells Gadget Protection (2-year accidental damage and theft cover) for electronics in Germany (DE) and the Netherlands (NL), on web and in the mobile app.\\nApp release 5.4 was rolled out to NL app users on 2026-10-24. It redesigned the checkout: the insurance consent step was moved from the basket page to a separate confirmation screen shown after payment details are entered, and the customer must tick an explicit consent checkbox there.\\nRelease 5.4 is scheduled for DE app users on 2026-11-16. The web checkout in both markets is unchanged.\"}, {\"doc_name\": \"Anomaly Investigation Playbook\", \"version\": \"1.1\", \"topic\": \"investigation\", \"partner\": \"all\", \"market\": \"all\", \"text\": \"Step 1: confirm the change with the data: check the change start date, the previous period and the baseline.\\nStep 2: decompose: quote rate vs conversion rate vs average premium vs volume.\\nStep 3: localise: compare the affected market with other markets of the same partner, and channels within the market. A change limited to one channel points to channel-specific causes such as an app release.\\nStep 4: match the timing against the change log, partner releases, campaigns and seasonality. Timing alignment is supporting evidence, not proof of causation.\"}]}",
+     "is_error": false
+    },
+    {
+     "tool": "metric_trend",
+     "input": {
+      "partner": "RideNow",
+      "market": "IT",
+      "metric": "quote_rate",
+      "channel": "app"
+     },
+     "output": "{\"ok\": true, \"partner\": \"RideNow\", \"market\": \"IT\", \"channel\": \"app\", \"metric\": \"quote_rate\", \"current_value\": 23.16, \"baseline_value\": 29.96, \"pct_change\": -22.68, \"estimated_change_start\": \"2026-10-23\", \"weekly\": [{\"week\": \"2026-09-08..2026-09-14\", \"value\": 30.02}, {\"week\": \"2026-09-15..2026-09-21\", \"value\": 29.39}, {\"week\": \"2026-09-22..2026-09-28\", \"value\": 30.28}, {\"week\": \"2026-09-29..2026-10-05\", \"value\": 29.83}, {\"week\": \"2026-10-06..2026-10-12\", \"value\": 28.92}, {\"week\": \"2026-10-13..2026-10-19\", \"value\": 30.77}, {\"week\": \"2026-10-20..2026-10-26\", \"value\": 25.39}, {\"week\": \"2026-10-27..2026-11-02\", \"value\": 20.93}], \"last_14_days\": [{\"date\": \"2026-10-20\", \"value\": 29.71}, {\"date\": \"2026-10-21\", \"value\": 30.87}, {\"date\": \"2026-10-22\", \"value\": 29.48}, {\"date\": \"2026-10-23\", \"value\": 22.09}, {\"date\": \"2026-10-24\", \"value\": 22.05}, {\"date\": \"2026-10-25\", \"value\": 23.69}, {\"date\": \"2026-10-26\", \"value\": 20.88}, {\"date\": \"2026-10-27\", \"value\": 21.16}, {\"date\": \"2026-10-28\", \"value\": 23.24}, {\"date\": \"2026-10-29\", \"value\": 21.37}, {\"date\": \"2026-10-30\", \"value\": 18.75}, {\"date\": \"2026-10-31\", \"value\": 21.6}, {\"date\": \"2026-11-01\", \"value\": 20.68}, {\"date\": \"2026-11-02\", \"value\": 19.91}]}",
+     "is_error": false
+    },
+    {
+     "tool": "breakdown",
+     "input": {
+      "metric": "attachment_rate",
+      "by": "market",
+      "partner": "RideNow",
+      "market": "any"
+     },
+     "output": "{\"ok\": true, \"metric\": \"attachment_rate\", \"by\": \"market\", \"partner\": \"RideNow\", \"market\": \"any\", \"groups\": [{\"group\": \"ES\", \"current\": 14.96, \"baseline\": 15.38, \"pct_change\": -2.72, \"share_of_volume_pct\": 54.25, \"rate_effect_points\": -0.23, \"mix_effect_points\": -0.39, \"share_of_change_pct\": 36.48}, {\"group\": \"IT\", \"current\": 11.26, \"baseline\": 14.92, \"pct_change\": -24.56, \"share_of_volume_pct\": 40.52, \"rate_effect_points\": -1.51, \"mix_effect_points\": -0.19, \"share_of_change_pct\": 99.42}, {\"group\": \"PT\", \"current\": 15.06, \"baseline\": 14.79, \"pct_change\": 1.82, \"share_of_volume_pct\": 5.24, \"rate_effect_points\": 0.01, \"mix_effect_points\": 0.61, \"share_of_change_pct\": -35.9, \"warning\": \"segment rejected by reliability gates (stale or incomplete data): do not use as evidence\"}]}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "label": "pass1:review:INC-20261102-RIDENOW-IT-APP-attachment_rate",
+   "structured_output": {
+    "verdict": "PASS",
+    "clarity_ok": true,
+    "evidence_relevant": true,
+    "grounded": true,
+    "reasoning_ok": true,
+    "useful": true,
+    "issues": []
+   },
+   "is_error": false,
+   "error": null,
+   "num_turns": 2,
+   "permission_denials": [],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 583,
+    "cache_read_input_tokens": 1177,
+    "cache_creation_input_tokens": 6165
+   },
+   "api_equivalent_usd": 0.030611700000000002,
+   "trace": []
+  }
+ ]
+}
